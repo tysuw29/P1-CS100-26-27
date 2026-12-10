@@ -35,7 +35,11 @@ def remove_song(playlist, song):
 def remove_all(playlist, song):
     """Remove every copy of song. Return how many you removed."""
     # STEP 4: keep removing while the song is in the list; count each one
-    pass
+    count = 0
+    while song in playlist:
+        playlist.remove(song)
+        count += 1
+    return count
 
 
 # ---------- Done early ----------
@@ -43,7 +47,10 @@ def remove_all(playlist, song):
 def insert_sorted(sorted_list, item):
     """sorted_list is already low to high. Put item where it belongs."""
     # STEP 5: find the first item >= item, insert() there; none? append()
-    pass
+    for i in range(len(sorted_list)):
+        if sorted_list[i] >= item:
+            sorted_list.insert(i, item)
+            return
 
 
 # ---------- Tests: don't change anything below ----------
